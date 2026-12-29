@@ -14,7 +14,8 @@ binds {
     Mod+B                               hotkey-overlay-title="Open Browser: Brave Origin" { spawn "brave-origin"; }
     Mod+Shift+V                         hotkey-overlay-title="PiP: snap video to bottom-right" { spawn-sh "exec \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/pip-snap\""; }
     Mod+Z                               hotkey-overlay-title="Open Editor: Zed" { spawn "zeditor"; }
-    Mod+E                               hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }
+    Mod+E                               hotkey-overlay-title="File Manager: Luciole" { spawn "luciole"; }
+    Mod+I                               hotkey-overlay-title="Open Settings: noctalia settings" { spawn-sh "noctalia msg settings-open"; }
     Mod+ALT+L                           hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia msg session lock"; }
     Mod+Shift+Q                         hotkey-overlay-title="Suspend: noctalia session suspend" { spawn-sh "noctalia msg session suspend"; }
 

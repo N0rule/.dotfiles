@@ -13,9 +13,10 @@ pipewire-pulse
 wireplumber
 gnome-keyring
 polkit
-# Noctalia greeter on greetd (theme ships in the noctalia-greeter-git package)
+# Native C++ Noctalia shell and greetd greeter (CachyOS repositories)
+noctalia
+noctalia-greeter
 greetd
-brightnessctl
 ddcutil
 # Bongocat keyboard input through keyd's virtual keyboard
 keyd
@@ -35,11 +36,11 @@ yazi
 bat
 fzf
 zoxide
-wl-clipboard
 # Apps launched by Niri bindings
-nautilus
+luciole
 zed
-# Fonts and Qt app settings
+# Fonts, cursor and Qt app settings
+bibata-cursor-theme
 ttf-firacode-nerd
 noto-fonts
 noto-fonts-emoji

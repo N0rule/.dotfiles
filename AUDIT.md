@@ -70,3 +70,36 @@ Installed versions checked: Niri 26.04-1.1, Noctalia
 - Package availability and future rolling-release compatibility are not
   guaranteed. No host upgrades, package installation or service restarts were
   performed as part of this audit.
+
+## Refresh — 2026-12-29
+
+Refreshed the repository from the current machine without changing system
+authentication files or live desktop state.
+
+- Captured the uncommitted Fish PATH cleanup, Niri Luciole/settings bindings,
+  rules indentation and EliteBook keyd F15/F14 mappings.
+- Re-exported the Noctalia 5.8.0 merged configuration (config version 20),
+  including current bar, plugin and lockscreen widget settings, while keeping
+  optional wallpaper/avatar paths portable under `~/Pictures/Dotfiles`.
+- Updated package manifests for the current CachyOS packages: `noctalia`,
+  `noctalia-greeter`, `luciole` and the repository `bibata-cursor-theme`
+  replace removed AUR names; uninstalled `brightnessctl` and `wl-clipboard`
+  entries were dropped.
+- Updated installer help, tests and README references for the renamed packages
+  and current bindings.
+- Deploy filtering now skips Python `__pycache__` directories in configs.
+
+Validation on 2026-12-29:
+
+- `fish --no-config tests/test_setup.fish`: all installer checks passed.
+- `python3 tests/test_configs.py`: 3 tests passed.
+- `fish --no-config setup.fish --check`: Niri, Noctalia, Fish and keyd configs
+  valid. Noctalia reports warnings for optional third-party plugin widgets that
+  are not installed by this repository.
+- Updated Niri PiP helpers deployed to `~/.config/niri/scripts/` with the
+  previous copies backed up by the installer.
+- Installed versions checked: Niri 26.04-2.1, Noctalia 5.8.0-1.1,
+  Noctalia Greeter 1.7.3-1.1, Fish 4.9.3-2, tmux 3.8_a-1.1, keyd 2.6.0-5.1.
+- `niri validate`, `noctalia config validate` (warnings noted above),
+  `fish --no-config -n` and `keyd check` passed.
+- `git diff --check` clean.

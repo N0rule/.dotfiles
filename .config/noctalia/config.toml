@@ -1,6 +1,6 @@
-# Native Noctalia snapshot, 2026-10-05; exported from GUI settings.
+# Native Noctalia snapshot, 2026-12-29; exported from live 5.8.0 settings.
 # GUI overrides in ~/.local/state/noctalia/settings.toml take precedence.
-config_version = 14
+config_version = 20
 
 [audio]
 enable_overdrive = true
@@ -9,9 +9,9 @@ enable_overdrive = true
 order = [ "Main" ]
 
     [bar.Main]
-    background_opacity = 0.79999998211860657
+    background_opacity = 0.7999999821186066
     capsule = true
-    center = [ "workspaces" ]
+    center = [ "workspaces", "widget_2" ]
     end = [
         "tray",
         "cat_2",
@@ -26,13 +26,16 @@ order = [ "Main" ]
         "session"
     ]
     margin_ends = 25
-    start = [ "launcher", "clipboard", "notifications", "active_window", "media", "recorder_2" ]
+    start = [ "launcher", "widget", "recorder_2", "clipboard", "notifications", "active_window", "media" ]
 
 [battery]
 warning_threshold = 30
 
 [brightness]
 enable_ddcutil = true
+
+[control_center]
+show_avatar_border = false
 
 [desktop_widgets]
 enabled = false
@@ -52,20 +55,23 @@ behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
     [idle.behavior.lock]
     action = "lock"
     enabled = true
-    timeout = 240
+    timeout = 240.0
 
     [idle.behavior.lock-and-suspend]
     action = "lock_and_suspend"
     enabled = true
-    timeout = 900
+    timeout = 900.0
 
     [idle.behavior.screen-off]
     action = "screen_off"
     enabled = true
-    timeout = 120
+    timeout = 120.0
 
 [location]
 auto_locate = true
+
+[lockscreen]
+allow_empty_password = true
 
 [lockscreen_widgets]
 enabled = false
@@ -124,41 +130,73 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@eDP-1" ]
 [nightlight]
 enabled = true
 
+[notification]
+border = false
+
+[osd]
+border = false
+
+[plugin_settings."alexander/screen-toolkit"]
+panel_open_near_click = true
+panel_placement = "attached"
+pick_placement = "attached"
+result_placement = "attached"
+
 [plugin_settings."noctalia/screen_recorder"]
-video_source = "portal"
+frame_rate = 30
 
 [plugins]
 auto_update = "all"
-enabled = [ "noctalia/screen_recorder", "noctalia/bongocat" ]
+enabled = [ "noctalia/screen_recorder", "noctalia/bongocat", "radimous/prismlauncher-instances" ]
 
 [shell]
 avatar_path = "~/Pictures/Dotfiles/ProfileIcon.png"
 button_borders = false
 card_borders = false
 input_borders = false
+password_style = "random"
 polkit_agent = true
 popup_borders = false
 screen_time_enabled = true
 settings_window_translucent = true
 telemetry_enabled = false
 
+    [shell.greeter_sync]
+    auto_sync = true
+
     [shell.panel]
+    borders = false
     transparency_mode = "soft"
 
     [shell.screenshot]
+    confirm_region = true
     remember_last_region = true
     save_to_file = false
 
 [theme]
 builtin = "Catppuccin"
-community_palette = "Oxocarbon"
+community_palette = "Rosey AMOLED"
 mode = "dark"
 source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "niri", "qt", "sway" ]
-    community_ids = [ "brave-origin", "discord", "telegram", "neovim", "zed", "steam", "bat", "yazi" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "luciole", "niri", "qt" ]
+    community_ids = [
+        "codex",
+        "opencode",
+        "brave-origin",
+        "discord",
+        "telegram",
+        "neovim",
+        "obsidian",
+        "zed",
+        "prismlauncher",
+        "steam",
+        "bat",
+        "fzf",
+        "yazi"
+    ]
 
 [wallpaper]
 directory = "~/Pictures/Dotfiles"
@@ -184,7 +222,16 @@ min_length = 10
 [widget.battery]
 hide_when_plugged = true
 
+[widget.bongocat]
+script = "scripts/bongocat.lua"
+type = "scripted"
+
+[widget.cat]
+scale = 1.1
+type = "noctalia/bongocat:cat"
+
 [widget.cat_2]
+font_scale = 1.25
 input_devices = [ "/dev/input/by-id/keyd-virtual-keyboard" ]
 type = "noctalia/bongocat:cat"
 
@@ -201,11 +248,20 @@ show_label = false
 [widget.notifications]
 hide_when_no_unread = true
 
-[widget.recorder]
-type = "noctalia/screen_recorder:recorder"
-
 [widget.recorder_2]
 type = "noctalia/screen_recorder:recorder"
 
 [widget.weather]
 show_condition = false
+
+[widget.widget]
+capsule_padding = 7
+type = "alexander/screen-toolkit:widget"
+
+[widget.widget_2]
+config_badge = false
+hide_on_empty = true
+type = "yuuto/arch-updater:widget"
+
+[widget.workspaces]
+anchor = true

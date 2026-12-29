@@ -1,7 +1,7 @@
 ![Setup Image](https://github.com/user-attachments/assets/d4b02dc2-1519-451c-8be5-b5706c4aadb4)
 # CachyOS · Niri · native Noctalia
 Personal dotfiles for CachyOS, Niri and native C++ Noctalia v5, refreshed from
-this machine on 2026-10-05. The installer is a **Fish script** using standard
+this machine on 2026-12-29. The installer is a **Fish script** using standard
 Linux tools. GNU Stow and an extra UI package are not required. Niri's Brave
 picture-in-picture helpers use Python (included in the package list).
 
@@ -19,7 +19,7 @@ fish --no-config setup.fish
 The terminal UI lets you choose:
 
 1. Packages and configs, packages only, or configs only.
-2. Individual packages to install (including the native `noctalia-git` AUR package).
+2. Individual packages to install (including the native `noctalia` and `noctalia-greeter` packages).
 3. Individual application configs to deploy.
 4. Wallpaper and profile image independently; **both are off by default**.
 5. Optional HP EliteBook extras — the three button mappings and fingerprint
@@ -48,8 +48,9 @@ utilities; development, gaming and music apps are outside the installer.
 
 Native Noctalia runs as `noctalia` and uses `noctalia msg` bindings. Its project
 is [noctalia-dev/noctalia](https://github.com/noctalia-dev/noctalia); this setup
-uses `noctalia-git`, rather than the legacy Quickshell shell. The source system
-used Niri `26.04-1.1` and Noctalia `5.1.0.r5545.ge4eb0ff97-1`.
+uses the CachyOS `noctalia` package, rather than the legacy Quickshell shell.
+The source system used Niri `26.04-2.1`, Noctalia `5.8.0-1.1` and
+Noctalia Greeter `1.7.3-1.1`.
 Installation gets current packages. Validate compatibility after updates:
 
 ```fish
@@ -80,7 +81,7 @@ fish --no-config setup.fish --dry-run
 
 # Preview just the desktop packages and configs, with the wallpaper.
 fish --no-config setup.fish --install --apply --dry-run \
-    --packages niri,noctalia-git,paru \
+    --packages niri,noctalia,paru \
     --configs niri,noctalia --wallpaper
 
 # Deploy terminal configs only.
@@ -222,7 +223,7 @@ sudo -k; sudo -v
 ## Login screen (Noctalia greeter)
 
 The login screen is greetd running the Noctalia greeter. Select `greetd` and
-`noctalia-greeter-git` in the package lists, then configure greetd:
+`noctalia-greeter` in the package lists, then configure greetd:
 
 ```toml
 [terminal]
@@ -255,8 +256,9 @@ out of the state directory before restarting. For a custom `XDG_STATE_HOME`,
 use its `noctalia/settings.toml` instead.
 
 Legacy Noctalia `settings.json` and `plugins.json` are retained for reference
-and excluded from deployment. The native snapshot enables screen-recorder and
-bongocat plugins; install them through Noctalia's plugins UI if widgets are
+and excluded from deployment. The native snapshot enables screen-recorder,
+bongocat and prismlauncher-instances plugins, and uses screen-toolkit and
+arch-updater widgets; install them through Noctalia's plugins UI if widgets are
 missing. Plugin caches, clipboard history, notification logs and credentials
 are not deployed.
 
@@ -326,8 +328,9 @@ tmux
 Press Ctrl+B, then Shift+I to install Catppuccin, resurrect, continuum, sensible,
 CPU and battery plugins. Fish's Ctrl+R opens Atuin; `y` opens Yazi and changes
 directory on exit. Niri's Mod is Super/Windows: Mod+Space opens the launcher,
-Ctrl+Alt+T opens Alacritty, Mod+B/Z/E opens Brave Origin/Zed/Nautilus,
-Mod+Alt+L locks and Mod+Shift+Q suspends. Mod+Shift+Escape shows all shortcuts.
+Ctrl+Alt+T opens Alacritty, Mod+B/Z/E opens Brave Origin/Zed/Luciole,
+Mod+I opens Noctalia settings, Mod+Alt+L locks and Mod+Shift+Q suspends.
+Mod+Shift+Escape shows all shortcuts.
 
 ## Installer checks
 

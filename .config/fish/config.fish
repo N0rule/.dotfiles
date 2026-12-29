@@ -3,6 +3,19 @@ if test -f /usr/share/cachyos-fish-config/cachyos-config.fish
     source /usr/share/cachyos-fish-config/cachyos-config.fish
 end
 
+# ── PATH cleanup ─────────────────────────────────────────────────────────────
+# Drop empty entries added by /etc/profile and /etc/profile.d/perlbin.sh.
+# Must run before `status is-interactive; or return`: niri-session's login
+# shell is non-interactive and its environment is imported into systemd --user.
+set -l __path_clean
+for __dir in $PATH
+    if test "$__dir" = /usr/local/sbin; or test "$__dir" = /usr/bin/site_perl
+        continue
+    end
+    set -a __path_clean $__dir
+end
+set -gx PATH $__path_clean
+
 status is-interactive; or return
 
 # ── Environment ───────────────────────────────────────────────────────────────

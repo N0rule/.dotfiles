@@ -39,7 +39,7 @@ function usage
         '       fish setup.fish --apply            Deploy selected configs' \
         '' \
         'Options:' \
-        '  --packages niri,noctalia-git,...  Package selection (default: all)' \
+        '  --packages niri,noctalia,...      Package selection (default: all)' \
         '  --configs niri,noctalia,...       Config selection (default: all)' \
         '  --wallpaper                      Include the wallpaper and its settings' \
         '  --avatar                         Include the profile image and its settings' \
@@ -218,8 +218,8 @@ function deploy
             copy_file "$setup_root/.config/noctalia/config.toml" "$setup_config_home/noctalia/config.toml" native; or return 1
             continue
         end
-        # Do not deploy plugin checkout/cache directories.
-        set -l files (find "$setup_root/.config/$config" -type d -name plugins -prune -o -type f -print0 | sort -z | string split0)
+        # Do not deploy plugin checkout or Python cache directories.
+        set -l files (find "$setup_root/.config/$config" -type d \( -name plugins -o -name __pycache__ \) -prune -o -type f -print0 | sort -z | string split0)
         for source in $files
             set -l relative (string sub -s (math (string length -- "$setup_root/.config/") + 1) -- "$source")
             copy_file "$source" "$setup_config_home/$relative" plain; or return 1
@@ -373,7 +373,7 @@ function main
     if test "$setup_apply" = 1; and contains -- noctalia $setup_selected_configs
         set -g setup_keyd 1
     end
-    if test "$setup_install" = 1; and begin; test "$setup_keyd" = 1; or contains -- noctalia-git $setup_selected_packages; end
+    if test "$setup_install" = 1; and begin; test "$setup_keyd" = 1; or contains -- noctalia $setup_selected_packages; end
         for dependency in keyd evtest
             if not contains -- "$dependency" $setup_selected_packages
                 set -a setup_selected_packages "$dependency"

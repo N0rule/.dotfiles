@@ -30,6 +30,7 @@
     }
 
 
+
     // ─── Alacritty ───
     window-rule {
         match app-id="Alacritty"
@@ -76,8 +77,8 @@
         }
     }
 
-// ─── Pianoteq ───
-window-rule {
-    match app-id=r#"^pianoteq 9\.exe$"# title=r#"^Pianoteq v9\.\d+\.\d+$"#
-    open-floating false
-}
+    // ─── Pianoteq ───
+    window-rule {
+        match app-id=r#"^pianoteq 9\.exe$"# title=r#"^Pianoteq v9\.\d+\.\d+$"#
+        open-floating false
+    }

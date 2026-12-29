@@ -44,15 +44,15 @@ expect (count (find "$sandbox/preview" -mindepth 1 -print)) -eq 0
 printf 'PASS: dry run writes nothing\n'
 
 # Install preview cannot execute package commands.
-invoke --install --apply --dry-run --packages niri,noctalia-git --configs noctalia --home "$sandbox/preview"
+invoke --install --apply --dry-run --packages niri,noctalia --configs noctalia --home "$sandbox/preview"
 expect (count (find "$sandbox/preview" -mindepth 1 -print)) -eq 0
 if not string match -q '*+ sudo pacman -Syu --needed niri*' (string collect < "$sandbox/output")
     printf 'FAIL: package selection missing from plan\n' >&2
     exit 1
 end
 printf 'PASS: package selection preview\n'
-invoke --install --dry-run --packages noctalia-git --configs none --home "$sandbox/preview"
-if not string match -q '*+ sudo pacman -Syu --needed keyd evtest*' (string collect < "$sandbox/output")
+invoke --install --dry-run --packages noctalia --configs none --home "$sandbox/preview"
+if not string match -q '*+ sudo pacman -Syu --needed noctalia keyd evtest*' (string collect < "$sandbox/output")
     printf 'FAIL: Noctalia package selection omitted Bongocat dependencies\n' >&2
     exit 1
 end
@@ -158,6 +158,7 @@ printf 'PASS: full deployment, repeat run, no Kitty/legacy JSON\n'
 expect -f "$sandbox/full/.config/yazi/flavors/noctalia.yazi/tmtheme.xml"
 expect -x "$sandbox/full/.config/niri/scripts/pip-follow"
 expect -x "$sandbox/full/.config/niri/scripts/pip-snap"
+expect ! -e "$sandbox/full/.config/niri/scripts/__pycache__"
 cmp -s "$root/.config/yazi/flavors/noctalia.yazi/tmtheme.xml" \
     "$sandbox/full/.config/yazi/flavors/noctalia.yazi/tmtheme.xml"; or exit 1
 printf 'PASS: Yazi syntax-highlighting theme deployment\n'
